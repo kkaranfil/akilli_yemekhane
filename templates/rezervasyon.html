@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:1100px;margin:0 auto;">
+  <div style="padding:22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.26);backdrop-filter:blur(10px);">
+    <h1 style="margin:0 0 8px 0;font-size:38px;">Rezervasyon Yap</h1>
+    <p style="margin:0 0 16px 0;color:rgba(255,255,255,.75);">Her gün {{ "%.1f"|format(price|float) }} TL. Alınan gün tekrar alınamaz.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      {% for d, it in weekly.items() %}
+        <div style="padding:16px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
+            <div style="font-weight:900;font-size:18px;">{{ it.day }}</div>
+            <div style="color:rgba(255,255,255,.75);">{{ "%.1f"|format(it.price|float) }} TL</div>
+          </div>
+
+          <div style="margin-top:8px;color:rgba(255,255,255,.80);font-size:14px;">
+            <div><b>Ana:</b> {{ it.main }}</div>
+            <div><b>Çorba:</b> {{ it.soup }}</div>
+            <div><b>Tatlı/Garnitür:</b> {{ it.side }}</div>
+          </div>
+
+          {% if it.day in taken_days %}
+            <div style="margin-top:10px;color:rgba(34,197,94,.85);font-weight:800;">Rezervasyon yapıldı ✅</div>
+          {% else %}
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+              <form method="POST" style="margin:0;">
+                <input type="hidden" name="action" value="add_to_cart"/>
+                <input type="hidden" name="day" value="{{ it.day }}"/>
+                <button class="btn" type="submit">Sepete Ekle</button>
+              </form>
+              <form method="POST" style="margin:0;">
+                <input type="hidden" name="action" value="buy"/>
+                <input type="hidden" name="day" value="{{ it.day }}"/>
+                <button class="btn btn-accent" type="submit">Satın Al</button>
+              </form>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn" href="{{ url_for('sepet') }}">🛒 Sepete Git</a>
+      <a class="btn" href="{{ url_for('dashboard') }}">Ana sayfa</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

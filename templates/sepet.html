@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width:980px;margin:0 auto;">
+  <div style="padding:22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.26);backdrop-filter:blur(10px);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <h1 style="margin:0;font-size:38px;">Sepet</h1>
+      <a class="btn" href="{{ url_for('rezervasyon') }}">Rezervasyona dön</a>
+    </div>
+
+    {% if cart and cart|length > 0 %}
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+        {% for i in cart %}
+          <div style="padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);display:flex;justify-content:space-between;gap:16px;">
+            <div>
+              <div style="font-weight:900;">{{ i.day }}</div>
+              <div style="color:rgba(255,255,255,.75);font-size:13.5px;margin-top:3px;">
+                Ana: {{ i.main }} · Çorba: {{ i.soup }} · Tatlı/Garnitür: {{ i.side }}
+              </div>
+            </div>
+            <div style="font-weight:900;">{{ "%.1f"|format(i.price|float) }} TL</div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div style="margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.25);display:flex;justify-content:space-between;">
+        <div>Toplam</div>
+        <div style="font-weight:900;">{{ "%.1f"|format(total|float) }} TL</div>
+      </div>
+
+      <form method="POST" style="margin-top:14px;">
+        <input type="hidden" name="action" value="clear"/>
+        <button class="btn" type="submit">Sepeti Temizle</button>
+      </form>
+    {% else %}
+      <p style="margin-top:14px;color:rgba(255,255,255,.75);">Sepet boş. “Rezervasyon Yap” sayfasından gün seçip sepete ekleyebilirsin.</p>
+    {% endif %}
+
+    <div style="margin-top:16px;">
+      <a class="btn" href="{{ url_for('dashboard') }}">Ana sayfa</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width:900px;margin:0 auto;padding-top:18px;">
+  <h1 style="font-size:44px;margin:0 0 6px 0;">Giriş</h1>
+  <p style="margin:0 0 14px 0;color:rgba(255,255,255,.75);">
+    Sağ üstten okul numaranız ve şifreniz ile giriş yapabilirsiniz.
+  </p>
+
+  {% if error %}
+    <div style="padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(239,68,68,.35);margin-top:10px;">
+      {{ error }}
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

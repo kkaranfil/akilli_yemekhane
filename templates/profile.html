@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Bilgi ve Tercih Girişi</h2>
+<form method="post">
+  <label>Cinsiyet</label>
+  <select name="gender" required>
+    <option value="erkek">Erkek</option>
+    <option value="kadin">Kadın</option>
+  </select>
+
+  <label>Yaş</label>
+  <input name="age" type="number" required>
+
+  <label>Boy (cm)</label>
+  <input name="height" type="number" required>
+
+  <label>Kilo (kg)</label>
+  <input name="weight" type="number" step="0.1" required>
+
+  <label>Diyet</label>
+  <select name="diet">
+    <option value="normal">Normal</option>
+    <option value="vegan">Vegan</option>
+    <option value="vejetaryen">Vejetaryen</option>
+  </select>
+
+  <label>Alerji</label>
+  <select name="allergy">
+    <option value="yok">Yok</option>
+    <option value="gluten">Gluten</option>
+    <option value="laktoz">Laktoz</option>
+  </select>
+
+  <button type="submit" class="btn">Kaydet ve Devam</button>
+</form>
+{% endblock %}

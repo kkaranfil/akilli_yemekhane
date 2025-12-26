@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:980px;margin:0 auto;">
+  <div style="padding:22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.26);backdrop-filter:blur(10px);">
+    <h1 style="margin:0 0 8px 0;font-size:38px;">Haftalık Yemek Menüsü</h1>
+    <p style="margin:0 0 16px 0;color:rgba(255,255,255,.75);">Haftanın 5 günü için seçilen menüler.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      {% for d, it in weekly.items() %}
+        <div style="padding:16px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);">
+          <div style="font-weight:900;font-size:18px;">{{ it.day }}</div>
+          <div style="margin-top:8px;color:rgba(255,255,255,.80);">
+            <div><b>Ana:</b> {{ it.main }}</div>
+            <div><b>Çorba:</b> {{ it.soup }}</div>
+            <div><b>Tatlı/Garnitür:</b> {{ it.side }}</div>
+            <div style="margin-top:6px;"><b>Fiyat:</b> {{ "%.1f"|format(it.price|float) }} TL</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div style="margin-top:16px;">
+      <a class="btn" href="{{ url_for('dashboard') }}">Ana sayfa</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

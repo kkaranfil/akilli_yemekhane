@@ -1,0 +1,44 @@
+{
+  "210601044": {
+    "okul_no": "210601044",
+    "full_name": "Abdulkadir Karanfil",
+    "password": "1234",
+    "gender": "erkek",
+    "birth_date": "2002-09-23",
+    "age": 23,
+    "diet": "normal",
+    "allergy": "",
+    "height": 180.0,
+    "weight": 80.0,
+    "balance": 999,
+    "cart": [],
+    "reservations": [],
+    "weekly_menu": [
+      {
+        "day": "Pazartesi",
+        "menu": "Patates Musakka",
+        "price": 50
+      },
+      {
+        "day": "Salı",
+        "menu": "Nohut",
+        "price": 50
+      },
+      {
+        "day": "Çarşamba",
+        "menu": "Patates Salatası",
+        "price": 50
+      },
+      {
+        "day": "Perşembe",
+        "menu": "Balık",
+        "price": 50
+      },
+      {
+        "day": "Cuma",
+        "menu": "Kuru Fasulye",
+        "price": 50
+      }
+    ]
+  }
+}

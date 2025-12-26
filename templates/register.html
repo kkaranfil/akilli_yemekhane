@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width:980px;margin:0 auto;">
+  <div style="padding:22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.26);backdrop-filter:blur(10px);">
+    <h1 style="margin:0 0 8px 0;font-size:38px;">Kayıt Ol</h1>
+    <p style="margin:0 0 16px 0;color:rgba(255,255,255,.75);">Bilgilerinizi girin, sonra sağ üstten giriş yapabilirsiniz.</p>
+
+    {% if error %}
+      <div style="padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(239,68,68,.35);margin-bottom:12px;">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <label>İsim Soyisim *</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="full_name" placeholder="Ad Soyad"/>
+        </div>
+        <div>
+          <label>Okul Numarası *</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="school_no" placeholder="Örn: 210601044"/>
+        </div>
+
+        <div>
+          <label>Şifre *</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="password" type="password"/>
+        </div>
+        <div>
+          <label>Şifre (Tekrar) *</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="password2" type="password"/>
+        </div>
+
+        <div>
+          <label>Cinsiyet</label><br/>
+          <select class="input" style="width:100%;border-radius:14px;" name="gender">
+            <option>Erkek</option>
+            <option>Kadın</option>
+          </select>
+        </div>
+        <div>
+          <label>Doğum Tarihi</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="birth_date" type="date"/>
+        </div>
+
+        <div>
+          <label>Boy (cm)</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="height_cm" placeholder="Örn: 178"/>
+        </div>
+        <div>
+          <label>Kilo (kg)</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="weight_kg" placeholder="Örn: 78"/>
+        </div>
+
+        <div>
+          <label>Diyet</label><br/>
+          <select class="input" style="width:100%;border-radius:14px;" name="diet">
+            <option>Normal</option>
+            <option>Vegan</option>
+            <option>Vejetaryen</option>
+            <option>Glutensiz</option>
+          </select>
+        </div>
+        <div>
+          <label>Alerji</label><br/>
+          <select class="input" style="width:100%;border-radius:14px;" name="allergy">
+            <option>Yok</option>
+            <option>Fındık</option>
+            <option>Süt</option>
+            <option>Yumurta</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-accent" type="submit">Kaydı Oluştur</button>
+        <a class="btn" href="{{ url_for('home') }}">Girişe dön</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

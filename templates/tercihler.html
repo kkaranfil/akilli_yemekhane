@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Kişisel Tercihler</h2>
+
+<form method="post">
+  <label>Diyet</label>
+  <select name="diet">
+    <option value="normal">Normal</option>
+    <option value="vegan">Vegan</option>
+    <option value="vejetaryen">Vejetaryen</option>
+  </select>
+
+  <label>Alerji</label>
+  <select name="allergy">
+    <option value="yok">Yok</option>
+    <option value="gluten">Gluten</option>
+    <option value="laktoz">Laktoz</option>
+  </select>
+
+  <button class="btn" type="submit">Kaydet</button>
+</form>
+
+{% if msg %}
+  <div class="card" style="margin-top:15px;"><b>{{ msg }}</b></div>
+{% endif %}
+
+<a class="btn secondary" href="/ayarlar">Geri</a>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Şifre Değiştirme</h2>
+
+<form method="post">
+  <label>Eski Şifre</label>
+  <input type="password" name="old" required>
+
+  <label>Yeni Şifre</label>
+  <input type="password" name="new" required>
+
+  <button class="btn" type="submit">Güncelle</button>
+</form>
+
+{% if msg %}
+  <div class="alert" style="margin-top:14px;">{{ msg }}</div>
+{% endif %}
+
+<a class="btn secondary" href="/ayarlar">Geri</a>
+{% endblock %}

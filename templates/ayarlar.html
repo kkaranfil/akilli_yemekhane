@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:980px;margin:0 auto;">
+  <div style="padding:22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.26);backdrop-filter:blur(10px);">
+    <h1 style="margin:0 0 8px 0;font-size:38px;">Ayarlar</h1>
+    <p style="margin:0 0 16px 0;color:rgba(255,255,255,.75);">Burası panel ayarları için hazır. İstersen sonra içerik ekleriz.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div style="padding:16px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);">
+        <b>Bildirimler</b><div style="color:rgba(255,255,255,.75);margin-top:4px;">E-posta / uygulama</div>
+      </div>
+      <div style="padding:16px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);">
+        <b>Tema</b><div style="color:rgba(255,255,255,.75);margin-top:4px;">Görünüm tercihleri</div>
+      </div>
+      <div style="padding:16px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);">
+        <b>Güvenlik</b><div style="color:rgba(255,255,255,.75);margin-top:4px;">Şifre / oturum</div>
+      </div>
+      <div style="padding:16px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);">
+        <b>Hesap</b><div style="color:rgba(255,255,255,.75);margin-top:4px;">Profil yönetimi</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <a class="btn" href="{{ url_for('dashboard') }}">Ana sayfa</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

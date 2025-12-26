@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:980px;margin:0 auto;">
+  <div style="padding:22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.26);backdrop-filter:blur(10px);">
+    <h1 style="margin:0 0 8px 0;font-size:38px;">Kalori Hesaplayıcı</h1>
+    <p style="margin:0 0 14px 0;color:rgba(255,255,255,.75);">
+      Kullanıcı: {{ user.age }} yaş, {{ user.height_cm }} cm, {{ user.weight_kg }} kg
+    </p>
+
+    <form method="POST" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;">
+      <div>
+        <label>Hareket seviyesi</label><br/>
+        <select class="input" style="width:320px;border-radius:14px;" name="activity">
+          <option value="sedentary">Sedanter</option>
+          <option value="light">Az aktif</option>
+          <option value="moderate">Orta</option>
+          <option value="active">Aktif</option>
+          <option value="very">Çok aktif</option>
+        </select>
+      </div>
+      <div>
+        <label>Hedef</label><br/>
+        <select class="input" style="width:260px;border-radius:14px;" name="goal">
+          <option value="maintain">Koru</option>
+          <option value="lose">Zayıfla</option>
+          <option value="gain">Kilo al</option>
+        </select>
+      </div>
+      <button class="btn btn-accent" type="submit">Hesapla</button>
+    </form>
+
+    {% if result %}
+      <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div style="padding:16px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);">
+          <b>Kalori</b>
+          <div style="margin-top:6px;color:rgba(255,255,255,.78);">
+            BMR: {{ result.bmr }}<br/>
+            TDEE: {{ result.tdee }}<br/>
+            Hedef: <b>{{ result.target }}</b>
+          </div>
+        </div>
+        <div style="padding:16px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);">
+          <b>Makrolar (g)</b>
+          <div style="margin-top:6px;color:rgba(255,255,255,.78);">
+            Protein: {{ result.protein_g }}<br/>
+            Yağ: {{ result.fat_g }}<br/>
+            Karbonhidrat: {{ result.carbs_g }}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    <div style="margin-top:16px;">
+      <a class="btn" href="{{ url_for('dashboard') }}">Ana sayfa</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

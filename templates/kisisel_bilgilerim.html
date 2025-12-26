@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:980px;margin:0 auto;">
+  <div style="padding:22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.26);backdrop-filter:blur(10px);">
+    <h1 style="margin:0 0 8px 0;font-size:38px;">Kişisel Bilgilerim</h1>
+
+    {% if success %}
+      <div style="padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(34,197,94,.35);margin-bottom:12px;">
+        {{ success }}
+      </div>
+    {% endif %}
+
+    <form method="POST">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <label>İsim Soyisim</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="full_name" value="{{ user.full_name }}"/>
+        </div>
+        <div>
+          <label>Okul Numarası</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" value="{{ user.school_no }}" disabled/>
+        </div>
+
+        <div>
+          <label>Doğum Tarihi</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="birth_date" type="date" value="{{ user.birth_date }}"/>
+        </div>
+        <div>
+          <label>Yaş</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" value="{{ user.age }}" disabled/>
+        </div>
+
+        <div>
+          <label>Boy (cm)</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="height_cm" value="{{ user.height_cm }}"/>
+        </div>
+        <div>
+          <label>Kilo (kg)</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="weight_kg" value="{{ user.weight_kg }}"/>
+        </div>
+
+        <div>
+          <label>Diyet</label><br/>
+          <select class="input" style="width:100%;border-radius:14px;" name="diet">
+            {% for opt in ["Normal","Vegan","Vejetaryen","Glutensiz"] %}
+              <option {% if user.diet==opt %}selected{% endif %}>{{ opt }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label>Alerji</label><br/>
+          <select class="input" style="width:100%;border-radius:14px;" name="allergy">
+            {% for opt in ["Yok","Fındık","Süt","Yumurta"] %}
+              <option {% if user.allergy==opt %}selected{% endif %}>{{ opt }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-accent" type="submit">Güncelle</button>
+        <a class="btn" href="{{ url_for('dashboard') }}">Ana sayfa</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

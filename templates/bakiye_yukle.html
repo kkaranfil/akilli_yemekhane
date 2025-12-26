@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width:980px;margin:0 auto;">
+  <div style="padding:22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.26);backdrop-filter:blur(10px);">
+
+    <h1 style="margin:0 0 8px 0;font-size:38px;">Bakiye Yükle</h1>
+    <p style="margin:0 0 10px 0;color:rgba(255,255,255,.75);">
+      Bu ekran demo amaçlıdır. Kart bilgileri veritabanına kaydedilmez.
+    </p>
+
+    <div style="margin:0 0 14px 0;color:rgba(255,255,255,.85);">
+      Mevcut Bakiye: <b>{{ "%.2f"|format(user.balance|float) }} TL</b>
+    </div>
+
+    {% if error %}
+      <div style="padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(239,68,68,.35);margin-bottom:12px;">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    {% if success %}
+      <div style="padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(34,197,94,.35);margin-bottom:12px;">
+        {{ success }}
+      </div>
+    {% endif %}
+
+    <form method="POST">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+
+        <div style="grid-column:1 / -1;">
+          <label>Kart Numarası</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="cc_number"
+                 placeholder="1111 2222 3333 4444" maxlength="19" required>
+        </div>
+
+        <div>
+          <label>Ay (MM)</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="cc_month"
+                 placeholder="MM" maxlength="2" required>
+        </div>
+
+        <div>
+          <label>Yıl (YYYY)</label><br/>
+          <input class="input" style="width:100%;border-radius:14px;" name="cc_year"
+                 placeholder="YYYY" maxlength="4" required>
+        </div>
+
+        <div style="grid-column:1 / -1;">
+          <label>Güvenlik Kodu (CVV)</label><br/>
+          <input class="input" style="width:220px;border-radius:14px;" name="cc_cvv"
+                 placeholder="123" maxlength="3" required>
+        </div>
+
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-accent" type="submit">Onayla</button>
+        <a class="btn" href="{{ url_for('dashboard') }}">Ana sayfa</a>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

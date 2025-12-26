@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:980px;margin:0 auto;">
+  <div style="padding:22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.26);backdrop-filter:blur(10px);">
+    <h1 style="margin:0 0 8px 0;font-size:38px;">Rezervasyonlarım</h1>
+
+    {% if rows and rows|length > 0 %}
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+        {% for r in rows %}
+          <div style="padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);">
+            <div style="font-weight:900;">{{ r.day }}</div>
+            <div style="color:rgba(255,255,255,.78);font-size:13.5px;margin-top:4px;">
+              {{ r.main }} / {{ r.soup }} / {{ r.side }} — <b>{{ "%.1f"|format(r.price|float) }} TL</b>
+            </div>
+            <div style="color:rgba(255,255,255,.55);font-size:12px;margin-top:6px;">{{ r.created_at }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="margin-top:14px;color:rgba(255,255,255,.75);">Henüz rezervasyon yok.</p>
+    {% endif %}
+
+    <div style="margin-top:16px;">
+      <a class="btn" href="{{ url_for('dashboard') }}">Ana sayfa</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
